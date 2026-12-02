@@ -3,12 +3,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useDropzone, type FileRejection } from "react-dropzone";
 import {
-  NFE_RELATORIO_TIPO_LABEL,
+  RELATORIO_PAPEL_LABEL,
+  SEFAZ_DOCUMENTO_LABEL,
   checkConcatenadorCompatibilidade,
-  detectNfeRelatorioTipo,
+  detectSefazRelatorio,
   extractNfeCnpjFromFileName,
   formatCnpjCpf,
-  type NfeRelatorioTipo,
+  relatorioPapelRotulo,
+  type RelatorioPapel,
+  type SefazDocumentoTipo,
+  type SefazRelatorioInfo,
 } from "@webapp/contracts";
 import {
   createConcatenadorPlanilhasJob,
@@ -39,19 +43,47 @@ function allowedFile(file: File): null | { code: string; message: string } {
   return { code: "file-invalid-type", message: "Use CSV, XLS ou XLSX" };
 }
 
-const TIPO_BADGE_CLASS: Record<NfeRelatorioTipo, string> = {
-  emitente: "border-sky-300/80 bg-sky-50 text-sky-800",
-  destinatario: "border-violet-300/80 bg-violet-50 text-violet-800",
+const DOCUMENTO_BADGE_CLASS: Record<SefazDocumentoTipo, string> = {
+  nfe: "border-[#347891]/50 bg-[#eef6fb] text-[#183844]",
+  cte: "border-teal-400/70 bg-teal-50 text-teal-800",
 };
 
-/** Etiqueta Emitente/Destinatário lida do nome do arquivo. */
-function TipoBadge({ tipo }: { tipo: NfeRelatorioTipo }) {
+const PAPEL_BADGE_CLASS: Record<RelatorioPapel, string> = {
+  emitente: "border-sky-300/80 bg-sky-50 text-sky-800",
+  destinatario: "border-violet-300/80 bg-violet-50 text-violet-800",
+  tomador: "border-emerald-300/80 bg-emerald-50 text-emerald-800",
+  remetente: "border-indigo-300/80 bg-indigo-50 text-indigo-800",
+  expedidor: "border-cyan-300/80 bg-cyan-50 text-cyan-800",
+  recebedor: "border-fuchsia-300/80 bg-fuchsia-50 text-fuchsia-800",
+  outro: "border-slate-300/80 bg-slate-50 text-slate-700",
+};
+
+/** Etiquetas lidas do nome do arquivo: documento (NF-e/CT-e) e papel
+ *  (Emitente, Destinatário, Tomador…). Cada uma só aparece se o nome disser. */
+function TipoBadges({ info }: { info: SefazRelatorioInfo }) {
+  const papel = relatorioPapelRotulo(info);
   return (
-    <span
-      className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${TIPO_BADGE_CLASS[tipo]}`}
-    >
-      {NFE_RELATORIO_TIPO_LABEL[tipo]}
-    </span>
+    <>
+      {info.documento && (
+        <span
+          className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-bold ${DOCUMENTO_BADGE_CLASS[info.documento]}`}
+          title={
+            info.documento === "cte"
+              ? "Relatório de CT-e (lido do nome do arquivo)"
+              : "Relatório de Notas — NF-e (lido do nome do arquivo)"
+          }
+        >
+          {SEFAZ_DOCUMENTO_LABEL[info.documento]}
+        </span>
+      )}
+      {info.papel && papel && (
+        <span
+          className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${PAPEL_BADGE_CLASS[info.papel]}`}
+        >
+          {papel}
+        </span>
+      )}
+    </>
   );
 }
 
@@ -73,7 +105,7 @@ function CnpjBadge({ cnpj, destaque }: { cnpj: string; destaque: boolean }) {
 
 /** Uma linha por arquivo dentro do modal, com as etiquetas que motivaram o bloqueio. */
 function LinhaArquivo({ nome }: { nome: string }) {
-  const tipo = detectNfeRelatorioTipo(nome);
+  const info = detectSefazRelatorio(nome);
   const cnpj = extractNfeCnpjFromFileName(nome);
   return (
     <li className="flex flex-wrap items-center gap-1.5 text-[13px]">
@@ -84,7 +116,7 @@ function LinhaArquivo({ nome }: { nome: string }) {
           sem CNPJ no nome
         </span>
       )}
-      {tipo && <TipoBadge tipo={tipo} />}
+      {info && <TipoBadges info={info} />}
       <span className="min-w-0 flex-1 truncate" title={nome}>
         {nome}
       </span>
@@ -115,8 +147,8 @@ export default function ConcatenadorPlanilhasHomePage() {
     );
   }, []);
 
-  /** CNPJ do titular e tipo de cada arquivo, lidos do nome. */
-  const tipos = useMemo(() => files.map((f) => detectNfeRelatorioTipo(f.name)), [files]);
+  /** CNPJ do titular, documento (NF-e/CT-e) e papel de cada arquivo, lidos do nome. */
+  const tipos = useMemo(() => files.map((f) => detectSefazRelatorio(f.name)), [files]);
   const cnpjs = useMemo(() => files.map((f) => extractNfeCnpjFromFileName(f.name)), [files]);
 
   /** Mesma regra que a API aplica — mensagem idêntica dos dois lados. */
@@ -127,6 +159,11 @@ export default function ConcatenadorPlanilhasHomePage() {
 
   const cnpjsDiferentes = compat.problemas.includes("cnpjs_diferentes");
   const tiposMisturados = compat.problemas.includes("tipos_misturados");
+  const documentosMisturados = compat.problemas.includes("documentos_misturados");
+
+  /** Documento do lote quando é um só — ajusta o texto do cabeçalho. */
+  const documentoDoLote: SefazDocumentoTipo | null =
+    compat.documentos.length === 1 ? compat.documentos[0] : null;
 
   /** Arquivos que ficaram de fora do confronto por não trazerem a informação no
    *  nome. Só vale avisar se OUTROS arquivos trouxeram — aí a conferência é parcial. */
@@ -243,8 +280,24 @@ export default function ConcatenadorPlanilhasHomePage() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.45, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         >
-          Emenda planilhas do mesmo relatório na ordem da coluna{" "}
-          <strong>#</strong> → <strong>Planilha Unificada.xlsx</strong>
+          {documentoDoLote === "cte" ? (
+            <>
+              Junta as partes do relatório de <strong>CT-e</strong> pela{" "}
+              <strong>data de emissão</strong> (mais recente primeiro), renumera a{" "}
+              <strong>#</strong> e guarda a original em <strong># original</strong>
+            </>
+          ) : documentoDoLote === "nfe" ? (
+            <>
+              Emenda as partes do relatório de <strong>Notas (NF-e)</strong> na ordem da
+              coluna <strong>#</strong> → <strong>uma planilha só</strong>
+            </>
+          ) : (
+            <>
+              Notas (NF-e): na ordem da coluna <strong>#</strong>. CT-e: pela{" "}
+              <strong>data de emissão</strong>, com a <strong>#</strong> renumerada →{" "}
+              <strong>uma planilha só</strong>
+            </>
+          )}
         </motion.p>
       </motion.header>
 
@@ -268,11 +321,13 @@ export default function ConcatenadorPlanilhasHomePage() {
           onClose={() => setAvisoAberto(false)}
           tone="warn"
           title={
-            cnpjsDiferentes && tiposMisturados
+            compat.problemas.length > 1
               ? "Planilhas incompatíveis"
               : cnpjsDiferentes
                 ? "CNPJs diferentes"
-                : "Planilhas de tipos diferentes"
+                : documentosMisturados
+                  ? "Notas (NF-e) e CT-e misturados"
+                  : "Planilhas de tipos diferentes"
           }
           primaryLabel="Entendi"
         >
@@ -285,7 +340,7 @@ export default function ConcatenadorPlanilhasHomePage() {
                   {compat.cnpjs.map(formatCnpjCpf).join(" · ")}
                 </span>
                 . Os CNPJs de dentro da planilha não entram nessa conta — são de
-                clientes e fornecedores de cada nota.
+                clientes, fornecedores e transportadores de cada documento.
               </p>
             )}
             <div className="rounded-xl border border-amber-200/80 bg-amber-50/60 px-3 py-2.5">
@@ -345,14 +400,16 @@ export default function ConcatenadorPlanilhasHomePage() {
                 exit={{ opacity: 0, x: -12, scale: 0.97, filter: "blur(3px)" }}
                 transition={transitionSmooth}
                 className={`flex items-center justify-between gap-2 rounded-xl bg-gradient-to-b from-brand-soft/90 to-brand-soft/70 px-3 py-2 text-sm text-brand-ink ring-1 ${
-                  (cnpjsDiferentes && cnpjs[i]) || (tiposMisturados && tipos[i])
+                  (cnpjsDiferentes && cnpjs[i]) ||
+                  (documentosMisturados && tipos[i]?.documento) ||
+                  (tiposMisturados && tipos[i]?.papel)
                     ? "ring-amber-400/70"
                     : "ring-brand-line/60"
                 }`}
               >
                 <span className="flex min-w-0 flex-wrap items-center gap-1.5">
                   {cnpjs[i] && <CnpjBadge cnpj={cnpjs[i]!} destaque={cnpjsDiferentes} />}
-                  {tipos[i] && <TipoBadge tipo={tipos[i]!} />}
+                  {tipos[i] && <TipoBadges info={tipos[i]!} />}
                   <span className="min-w-0 truncate" title={fileLabel(f)}>
                     {fileLabel(f)}
                   </span>
@@ -416,7 +473,7 @@ export default function ConcatenadorPlanilhasHomePage() {
 
           {foraDoConfronto.length > 0 && (
             <p className="rounded-xl border border-[#b9d8e1] bg-[#eef6fb] px-3 py-2 text-xs leading-relaxed text-[#2a4f60]">
-              {foraDoConfronto.length} arquivo(s) sem CNPJ/tipo no nome ficaram de fora
+              {foraDoConfronto.length} arquivo(s) sem CNPJ/tipo (NFEs/CTEs + papel) no nome ficaram de fora
               da conferência de titular ({foraDoConfronto.map((x) => x.nome).join(", ")}).
               Confira à mão se pertencem ao mesmo relatório.
             </p>
@@ -444,11 +501,19 @@ export default function ConcatenadorPlanilhasHomePage() {
                     planilhas de um titular.
                   </p>
                 )}
+                {documentosMisturados && (
+                  <p>
+                    Há planilhas de <strong>Notas (NF-e)</strong> e de{" "}
+                    <strong>CT-e</strong>. Não dá para juntar os dois: envie cada tipo
+                    separado.
+                  </p>
+                )}
                 {tiposMisturados && (
                   <p>
-                    Há planilhas de <strong>Emitente</strong> e de{" "}
-                    <strong>Destinatário</strong>. A concatenação tem de ser Emitente
-                    com Emitente, Destinatário com Destinatário.
+                    Há planilhas de papéis diferentes (
+                    {compat.tipos.map((t) => RELATORIO_PAPEL_LABEL[t]).join(" · ")}
+                    ). A concatenação tem de ser Emitente com Emitente, Destinatário com
+                    Destinatário, Tomador com Tomador.
                   </p>
                 )}
               </div>

@@ -17,6 +17,8 @@ import {
   checkConcatenadorCompatibilidade,
   type AnaliseProdutosResultado,
   type ConcatenadorAviso,
+  type ConcatenadorPorArquivo,
+  type ConcatenadorResultadoTipo,
   type SpedMergeInspectXlsxResponse,
 } from "@webapp/contracts";
 import { getOutName } from "@webapp/nfe-core";
@@ -1630,10 +1632,10 @@ app.post(
       });
     }
 
-    // CNPJ do titular (início do nome) e tipo (Emitente/Destinatário) têm de ser
-    // os mesmos em todas as partes — emendar titulares ou universos distintos
-    // produz uma planilha sem sentido fiscal. O frontend já barra; aqui é a
-    // garantia para quem chamar a API direto.
+    // CNPJ do titular (início do nome), documento (NFEs × CTEs) e papel
+    // (Emitente/Destinatário/Tomador…) têm de ser os mesmos em todas as partes —
+    // emendar titulares ou universos distintos produz uma planilha sem sentido
+    // fiscal. O frontend já barra; aqui é a garantia para quem chamar a API direto.
     const compat = checkConcatenadorCompatibilidade(inputNames);
     if (!compat.ok) {
       await fs.promises.rm(jobDir(jobId), { recursive: true, force: true });
@@ -1641,6 +1643,7 @@ app.post(
         error: compat.mensagem,
         reasons: compat.problemas,
         cnpjs: compat.cnpjs,
+        documentos: compat.documentos,
         tipos: compat.tipos,
       });
     }
@@ -1694,8 +1697,17 @@ app.get<{ Params: { id: string } }>(
     let downloadToken: string | undefined;
     let fileName: string | undefined;
     let error: string | undefined;
+    /** `ordem`/`criterio`/`tipo`/`porArquivo` faltam em jobs de worker antigo. */
     let result:
-      | { arquivos?: number; linhas?: number; avisos?: ConcatenadorAviso[] }
+      | {
+          arquivos?: number;
+          linhas?: number;
+          ordem?: string[];
+          criterio?: string;
+          tipo?: ConcatenadorResultadoTipo;
+          porArquivo?: ConcatenadorPorArquivo[];
+          avisos?: ConcatenadorAviso[];
+        }
       | undefined;
 
     if (status === "done") {
@@ -1704,6 +1716,10 @@ app.get<{ Params: { id: string } }>(
             fileName?: string;
             arquivos?: number;
             linhas?: number;
+            ordem?: string[];
+            criterio?: string;
+            tipo?: ConcatenadorResultadoTipo;
+            porArquivo?: ConcatenadorPorArquivo[];
             avisos?: Array<string | ConcatenadorAviso>;
           }
         | undefined;
@@ -1729,13 +1745,18 @@ app.get<{ Params: { id: string } }>(
           detalhe: CONCATENADOR_FALLBACK_FILE_NAME,
           dica:
             "Os nomes enviados não seguem o padrão <CNPJ>_NFEs_<Emitente|Destinatario>_periodo_" +
-            "<dd-mm-aaaa>_a_<dd-mm-aaaa>, então não deu para montar o nome com CNPJ e período.",
+            "<dd-mm-aaaa>_a_<dd-mm-aaaa> (ou <CNPJ>_CTEs_Tomador_periodo_... no CT-e), então não " +
+            "deu para montar o nome com CNPJ e período.",
           severidade: "info",
         });
       }
       result = {
         arquivos: rv?.arquivos,
         linhas: rv?.linhas,
+        ordem: rv?.ordem,
+        criterio: rv?.criterio,
+        tipo: rv?.tipo,
+        porArquivo: rv?.porArquivo,
         avisos,
       };
     }

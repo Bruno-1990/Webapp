@@ -143,12 +143,32 @@ export default function DownloadPage() {
     );
   })();
 
-  /** Resumo do Concatenador: quantas partes viraram quantas linhas. */
+  /** Resumo do Concatenador: quantas partes viraram quantas linhas.
+   *  CT-e é reordenado pela data de emissão e tem a # renumerada; NF-e (e
+   *  planilha genérica, ou job antigo sem `tipo`) segue na ordem da coluna #. */
   const concatDoneHint = (() => {
     const r = job?.result;
+    if (r?.tipo === "cte" && r.linhas != null) {
+      const linhas = r.linhas.toLocaleString("pt-BR");
+      const qtd = r.arquivos ?? r.porArquivo?.length;
+      const inicio =
+        qtd != null
+          ? `${qtd.toLocaleString("pt-BR")} ${qtd === 1 ? "planilha de CT-e juntada" : "planilhas de CT-e juntadas"}`
+          : "As planilhas de CT-e foram juntadas";
+      const criterio = r.criterio?.trim() || "data de emissão (mais recente primeiro)";
+      return (
+        `${inicio} em ${linhas} linha${r.linhas === 1 ? "" : "s"}, ordenadas por ${criterio}; ` +
+        `a coluna # foi renumerada de 1 a ${linhas} e a numeração original está em '# original'.`
+      );
+    }
+    // Engine caiu no nome do arquivo (sem coluna #): o texto padrão mentiria.
+    const ordemTxt =
+      r?.criterio && r.criterio.trim() !== "coluna #"
+        ? `ordenadas por ${r.criterio.trim()}`
+        : "na ordem da coluna #";
     return r?.arquivos != null && r?.linhas != null
-      ? `${r.arquivos} planilha(s) emendada(s) em ${r.linhas.toLocaleString("pt-BR")} linha(s), na ordem da coluna #.`
-      : "As planilhas foram emendadas numa só, na ordem da coluna #.";
+      ? `${r.arquivos} planilha(s) emendada(s) em ${r.linhas.toLocaleString("pt-BR")} linha(s), ${ordemTxt}.`
+      : `As planilhas foram emendadas numa só, ${ordemTxt}.`;
   })();
 
   /** Quebra de sequência / repetição no "#". A planilha é entregue mesmo assim,

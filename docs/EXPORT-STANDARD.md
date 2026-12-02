@@ -196,7 +196,9 @@ Acima de ~**2.500 linhas**, não faça laços O(linhas×colunas) de altura e
 alinhamento por célula (trava o navegador / estoura memória). Em vez disso:
 - estilize **só o cabeçalho** célula a célula;
 - defina **alinhamento e largura por coluna** (não por célula);
-- pule a altura por linha (deixe a padrão).
+- pule a altura por linha e defina a **altura padrão da aba** em 22, que custa
+  O(1) (ExcelJS: `addWorksheet(nome, { properties: { defaultRowHeight: 22 } })`;
+  o Concatenador de Planilhas faz assim).
 
 (Já é o que o NFe faz em `packages/excel-export/src/format-sheet.ts` ao passar de
 `LARGE_SHEET_MIN_ROWS`.)

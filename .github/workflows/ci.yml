@@ -55,6 +55,11 @@ jobs:
         run: |
           npm ci
           npm test
+      - name: Testes — engines/concatenador-planilhas
+        working-directory: engines/concatenador-planilhas
+        run: |
+          npm ci
+          npm test
       # PYTHON_CMD: no Linux não existe o launcher `py`, default dos scripts no Windows.
       - name: Smoke SPED (cli.py ponta a ponta)
         env:

@@ -1,0 +1,94 @@
+{
+  "nfe-duas-partes": {
+    "done": {
+      "kind": "done",
+      "arquivos": 2,
+      "linhas": 3683,
+      "ordem": [
+        "SEFAZ NFEs parte 1.xlsx",
+        "SEFAZ NFEs parte 2.xlsx"
+      ],
+      "criterio": "coluna #",
+      "avisos": []
+    },
+    "hash": "288643f0922a4837ec916774b8fe78d3ab3d91500efc8b5e72ed33726e317f99",
+    "linhasPlanilha": 3685
+  },
+  "nfe-com-avisos": {
+    "done": {
+      "kind": "done",
+      "arquivos": 3,
+      "linhas": 28,
+      "ordem": [
+        "notas a.xlsx",
+        "notas b.xlsx",
+        "notas c.xlsx"
+      ],
+      "criterio": "coluna #",
+      "avisos": [
+        {
+          "titulo": "Células fora do cabeçalho",
+          "detalhe": "notas b.xlsx · 1 célula em 1 linha",
+          "dica": "Estavam à direita da última coluna do cabeçalho e não entraram no resultado.",
+          "severidade": "alerta"
+        },
+        {
+          "titulo": "Linhas em branco descartadas",
+          "detalhe": "2 linhas",
+          "dica": "Removidas para a sequência não ficar com buracos.",
+          "severidade": "info"
+        },
+        {
+          "titulo": "Quebra de sequência na coluna \"#\"",
+          "detalhe": "2 ocorrências · 10 → 9 · 20 → 25",
+          "dica": "Confira se todas as partes foram enviadas e se nenhuma se sobrepõe.",
+          "severidade": "alerta"
+        },
+        {
+          "titulo": "Valores repetidos na coluna \"#\"",
+          "detalhe": "2 valores · 9 · 10",
+          "dica": "Provável sobreposição entre os arquivos enviados.",
+          "severidade": "alerta"
+        }
+      ]
+    },
+    "hash": "6909ebd1e44e6aacba9e8d8dd0599282b3091ffa3ac78dfbb5cb2e7f71d7a650",
+    "linhasPlanilha": 30
+  },
+  "generico-sem-seq": {
+    "done": {
+      "kind": "done",
+      "arquivos": 2,
+      "linhas": 3,
+      "ordem": [
+        "lista f2.xlsx",
+        "lista f10.xlsx"
+      ],
+      "criterio": "nome do arquivo",
+      "avisos": [
+        {
+          "titulo": "Coluna \"#\" não encontrada",
+          "dica": "Os blocos foram emendados na ordem do nome do arquivo e não deu para conferir se a sequência ficou contínua.",
+          "severidade": "alerta"
+        }
+      ]
+    },
+    "hash": "8ebf6633b0b0c7ad35a7ad07d217093e4ac5f211d988363d291bfe364aec8998",
+    "linhasPlanilha": 5
+  },
+  "exemplo-01": {
+    "done": {
+      "kind": "done",
+      "arquivos": 2,
+      "linhas": 3683,
+      "ordem": [
+        "SEFAZ NFEs Emitente parte 1.xlsx",
+        "SEFAZ NFEs Emitente parte 2.xlsx"
+      ],
+      "criterio": "coluna #",
+      "avisos": []
+    },
+    "hash": "d0e0b8613bc855e86a1b55d35f44012ed6270de9a7f744381ce5851be3746f6e",
+    "linhasPlanilha": 3685
+  }
+}

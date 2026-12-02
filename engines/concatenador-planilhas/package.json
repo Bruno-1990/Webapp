@@ -9,7 +9,8 @@
   },
   "scripts": {
     "start": "node cli.mjs",
-    "smoke": "node cli.mjs --input \"./exemplo/01/SEFAZ NFEs Emitente parte 2.xlsx\" \"./exemplo/01/SEFAZ NFEs Emitente parte 1.xlsx\" --output \"./exemplo/01/Planilha Unificada.xlsx\""
+    "smoke": "node cli.mjs --input \"./exemplo/01/SEFAZ NFEs Emitente parte 2.xlsx\" \"./exemplo/01/SEFAZ NFEs Emitente parte 1.xlsx\" --output \"./exemplo/01/Planilha Unificada.xlsx\"",
+    "test": "node --test"
   },
   "dependencies": {
     "exceljs": "^4.4.0",

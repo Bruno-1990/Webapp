@@ -24,19 +24,24 @@ export const COMPARACAO_PLANILHAS_QUEUE_NAME = "comparacao-planilhas" as const;
 /** Conciliador NFS-e: SCI x SEFAZ (Portal Nacional) → Conciliação multi-aba (TS puro, engines/sci-portal-nacional). */
 export const SCI_PORTAL_NACIONAL_QUEUE_NAME = "sci-portal-nacional-comparacao" as const;
 
-/** N planilhas de mesmo layout → uma só, ordenadas pela coluna "#" (engines/concatenador-planilhas). */
+/**
+ * N planilhas de mesmo layout → uma só (engines/concatenador-planilhas).
+ * NF-e: blocos na ordem da coluna "#" (preservada). CT-e: linhas ordenadas pela
+ * data de emissão (mais recente primeiro), "#" renumerada de 1..N.
+ */
 export const CONCATENADOR_PLANILHAS_QUEUE_NAME = "concatenador-planilhas" as const;
 
 /** Exportação de produtos do SCI → planilha enxuta + consulta monofásica (engines/analise-produtos). */
 export const ANALISE_PRODUTOS_QUEUE_NAME = "analise-produtos" as const;
 
 /**
- * Tipo do relatório de NF-e da SEFAZ, lido do nome do arquivo
+ * Papel da empresa no relatório de NF-e da SEFAZ, lido do nome do arquivo
  * (`<CNPJ>_NFEs_<Emitente|Destinatario>_periodo_...`).
  *
  * Emitente (notas que a empresa emitiu) e Destinatário (notas que ela recebeu)
  * são universos distintos: concatenar os dois gera uma planilha sem sentido
- * fiscal. Usado pelo Concatenador na API e no frontend — por isso mora aqui.
+ * fiscal. Mantido por compatibilidade — o Concatenador usa
+ * `detectSefazRelatorio`, que também entende CT-e.
  */
 export type NfeRelatorioTipo = "emitente" | "destinatario";
 
@@ -49,12 +54,134 @@ export type NfeRelatorioTipo = "emitente" | "destinatario";
  */
 const NFE_TIPO_RE = /_(emitente|destinat[^_]{0,4}rios?)_/i;
 
-/** Devolve o tipo do relatório, ou null se o nome não seguir o padrão. */
+/** Tira acentos (NFD + remoção das marcas) para comparar nomes. */
+function semAcento(s: string): string {
+  return s.normalize("NFD").replace(/\p{M}/gu, "");
+}
+
+/** Devolve o papel (Emitente/Destinatário), ou null se o nome não seguir o padrão. */
 export function detectNfeRelatorioTipo(fileName: string): NfeRelatorioTipo | null {
-  const norm = fileName.normalize("NFD").replace(/\p{M}/gu, "");
-  const m = NFE_TIPO_RE.exec(norm);
+  const m = NFE_TIPO_RE.exec(semAcento(fileName));
   if (!m) return null;
   return m[1].toLowerCase().startsWith("emitente") ? "emitente" : "destinatario";
+}
+
+// ── Relatórios da SEFAZ: documento (NF-e × CT-e) + papel ────────────────────
+
+/**
+ * Documento fiscal do relatório, lido do token logo após o CNPJ no nome
+ * (`<CNPJ>_NFEs_...` = NF-e, modelo 55; `<CNPJ>_CTEs_...` = CT-e, modelo 57).
+ */
+export type SefazDocumentoTipo = "nfe" | "cte";
+
+export const SEFAZ_DOCUMENTO_LABEL: Record<SefazDocumentoTipo, string> = {
+  nfe: "NF-e",
+  cte: "CT-e",
+};
+
+/**
+ * Papel da empresa no relatório. NF-e: Emitente/Destinatário. CT-e: Tomador
+ * (e, se a SEFAZ passar a exportar, Emitente/Remetente/Expedidor/Recebedor/
+ * Destinatário). Qualquer outro token vira `outro` — o rótulo original segue
+ * em `papelRotulo` e continua valendo na comparação, em vez de ser ignorado.
+ */
+export type RelatorioPapel =
+  | "emitente"
+  | "destinatario"
+  | "tomador"
+  | "remetente"
+  | "expedidor"
+  | "recebedor"
+  | "outro";
+
+export const RELATORIO_PAPEL_LABEL: Record<RelatorioPapel, string> = {
+  emitente: "Emitente",
+  destinatario: "Destinatário",
+  tomador: "Tomador",
+  remetente: "Remetente",
+  expedidor: "Expedidor",
+  recebedor: "Recebedor",
+  outro: "Outro",
+};
+
+/** Tipo do resultado da engine (evento `done`): `generico` = sem chave de NF-e/CT-e. */
+export type ConcatenadorResultadoTipo = SefazDocumentoTipo | "generico";
+
+/** Linhas que cada arquivo de entrada contribuiu (evento `done`, campo `porArquivo`). */
+export type ConcatenadorPorArquivo = {
+  nome: string;
+  linhas: number;
+  tipo: ConcatenadorResultadoTipo;
+};
+
+export type SefazRelatorioInfo = {
+  /** null quando o nome traz o papel mas não o documento (`..._Emitente_...`). */
+  documento: SefazDocumentoTipo | null;
+  papel: RelatorioPapel | null;
+  /** Token do papel como veio no nome, sem acento (`Tomador`, `DestinatxE1rio`). */
+  papelRotulo: string | null;
+};
+
+/**
+ * `_NFEs_<papel>` / `_CTEs_<papel>` — o papel é o token seguinte. Papel fora da
+ * lista conhecida só conta quando vem no formato da SEFAZ (seguido de
+ * `_periodo_`); assim `relatorio_nfe_junho.xlsx` não vira papel "junho".
+ */
+const SEFAZ_DOC_PAPEL_RE = /_(nfe|cte)s?_([^_.\s()]+)(_periodo_)?/i;
+/** `_NFEs_` / `_CTEs_` sem papel reconhecível depois. */
+const SEFAZ_DOC_RE = /(?:^|_)(nfe|cte)s?(?=_|\.|\s|$)/i;
+
+function classificarPapel(token: string): RelatorioPapel | null {
+  const t = token.toLowerCase();
+  if (t === "periodo") return null;
+  if (/^emitentes?$/.test(t)) return "emitente";
+  if (/^destinat[^_]{0,4}rios?$/.test(t)) return "destinatario";
+  if (/^tomador(es)?$/.test(t)) return "tomador";
+  if (/^remetentes?$/.test(t)) return "remetente";
+  if (/^expedidor(es)?$/.test(t)) return "expedidor";
+  if (/^recebedor(es)?$/.test(t)) return "recebedor";
+  return "outro";
+}
+
+/**
+ * Documento (NF-e/CT-e) e papel lidos do nome do arquivo. Null se o nome não
+ * trouxer nenhum dos dois (planilha genérica).
+ *
+ *   11222333000181_CTEs_Tomador_periodo_...   → { cte, tomador }
+ *   11222333000181_NFEs_Emitente_periodo_...  → { nfe, emitente }
+ *   Relatorio_Emitente_junho.xlsx              → { null, emitente }
+ */
+export function detectSefazRelatorio(fileName: string): SefazRelatorioInfo | null {
+  const norm = semAcento(fileName);
+  const m = SEFAZ_DOC_PAPEL_RE.exec(norm);
+  if (m) {
+    const documento: SefazDocumentoTipo = m[1].toLowerCase() === "cte" ? "cte" : "nfe";
+    let papel = classificarPapel(m[2]);
+    if (papel === "outro" && !m[3]) papel = null;
+    return { documento, papel, papelRotulo: papel ? m[2] : null };
+  }
+  const d = SEFAZ_DOC_RE.exec(norm);
+  if (d) {
+    return {
+      documento: d[1].toLowerCase() === "cte" ? "cte" : "nfe",
+      papel: null,
+      papelRotulo: null,
+    };
+  }
+  const t = detectNfeRelatorioTipo(fileName);
+  if (t) return { documento: null, papel: t, papelRotulo: RELATORIO_PAPEL_LABEL[t] };
+  return null;
+}
+
+/** Só o documento (NF-e/CT-e) do nome; null se o nome não disser. */
+export function detectSefazDocumentoTipo(fileName: string): SefazDocumentoTipo | null {
+  return detectSefazRelatorio(fileName)?.documento ?? null;
+}
+
+/** Rótulo curto do papel para a tela (`Tomador`; papel desconhecido usa o token do nome). */
+export function relatorioPapelRotulo(info: SefazRelatorioInfo): string | null {
+  if (!info.papel) return null;
+  return info.papel === "outro" ? (info.papelRotulo ?? "Outro") : RELATORIO_PAPEL_LABEL[info.papel];
 }
 
 /**
@@ -112,54 +239,109 @@ export function formatCnpjCpf(digits: string): string {
 }
 
 /** Motivos que impedem a concatenação. */
-export type ConcatenadorIncompatibilidade = "tipos_misturados" | "cnpjs_diferentes";
+export type ConcatenadorIncompatibilidade =
+  | "documentos_misturados"
+  | "tipos_misturados"
+  | "cnpjs_diferentes";
 
 export type ConcatenadorCheck = {
   ok: boolean;
   problemas: ConcatenadorIncompatibilidade[];
   /** Texto pronto para o usuário; null quando `ok`. */
   mensagem: string | null;
-  /** Valores distintos encontrados (para a UI listar). */
-  tipos: NfeRelatorioTipo[];
+  /** Documentos distintos encontrados (NF-e/CT-e), para a UI listar. */
+  documentos: SefazDocumentoTipo[];
+  /** Papéis distintos encontrados (Emitente, Destinatário, Tomador…). */
+  tipos: RelatorioPapel[];
   cnpjs: string[];
 };
 
+export const CONCATENADOR_DOCUMENTOS_MISTURADOS_MSG =
+  "Não dá para juntar Notas (NF-e) com CT-e: envie cada tipo separado.";
+
 export const CONCATENADOR_TIPOS_MISTURADOS_MSG =
   "A concatenação precisa ser feita com planilhas do mesmo tipo: Emitente com Emitente, " +
-  "Destinatário com Destinatário. Separe os relatórios e gere um arquivo para cada tipo.";
+  "Destinatário com Destinatário, Tomador com Tomador. Separe os relatórios e gere um " +
+  "arquivo para cada tipo.";
 
 export const CONCATENADOR_CNPJS_DIFERENTES_MSG =
   "As planilhas são de CNPJs diferentes — o CNPJ no início do nome do arquivo identifica " +
   "o titular do relatório e precisa ser o mesmo em todas as partes. Concatene um titular por vez.";
 
+/** Chave de comparação do papel: o token cru quando o papel é desconhecido. */
+function papelKey(info: SefazRelatorioInfo): string | null {
+  if (!info.papel) return null;
+  return info.papel === "outro" ? `outro:${(info.papelRotulo ?? "").toLowerCase()}` : info.papel;
+}
+
 /**
- * Verifica se as planilhas podem ser emendadas. Arquivos cujo nome não traz a
- * informação (fora do padrão da SEFAZ) são ignorados na comparação — o
- * concatenador continua servindo para planilhas genéricas.
+ * Verifica se as planilhas podem ser emendadas. A chave de compatibilidade é o
+ * par (documento NFEs|CTEs, papel) lido do nome:
+ * - NF-e com CT-e → `documentos_misturados` (vale também para mesmo papel:
+ *   `NFEs_Emitente` × `CTEs_Emitente`);
+ * - mesmo documento, papéis diferentes → `tipos_misturados`;
+ * - CNPJ do titular diferente → `cnpjs_diferentes`.
+ *
+ * Arquivos cujo nome não traz a informação (fora do padrão da SEFAZ) são
+ * ignorados na comparação — o concatenador continua servindo para planilhas
+ * genéricas. Nome só com papel (sem NFEs/CTEs) entra na comparação de papel do
+ * documento do lote quando ele é um só.
  */
 export function checkConcatenadorCompatibilidade(fileNames: string[]): ConcatenadorCheck {
-  const tiposSet = new Set<NfeRelatorioTipo>();
+  const docsSet = new Set<SefazDocumentoTipo>();
+  const papeisSet = new Set<RelatorioPapel>();
   const cnpjsSet = new Set<string>();
+  /** Papéis por documento ("?" = nome sem NFEs/CTEs). */
+  const papeisPorDoc = new Map<SefazDocumentoTipo | "?", Set<string>>();
+
   for (const n of fileNames) {
-    const t = detectNfeRelatorioTipo(n);
-    if (t) tiposSet.add(t);
+    const info = detectSefazRelatorio(n);
+    if (info) {
+      if (info.documento) docsSet.add(info.documento);
+      if (info.papel) papeisSet.add(info.papel);
+      const k = papelKey(info);
+      if (k) {
+        const doc = info.documento ?? "?";
+        let set = papeisPorDoc.get(doc);
+        if (!set) papeisPorDoc.set(doc, (set = new Set()));
+        set.add(k);
+      }
+    }
     const c = extractNfeCnpjFromFileName(n);
     if (c) cnpjsSet.add(c);
   }
 
+  let tiposMisturados = false;
+  if (docsSet.size <= 1) {
+    // Um documento só (ou nenhum): todos os papéis do lote têm de bater.
+    const todos = new Set<string>();
+    for (const set of papeisPorDoc.values()) for (const k of set) todos.add(k);
+    tiposMisturados = todos.size > 1;
+  } else {
+    // Documentos misturados: só acusa papel dentro de cada documento conhecido.
+    for (const [doc, set] of papeisPorDoc) {
+      if (doc !== "?" && set.size > 1) tiposMisturados = true;
+    }
+  }
+
   const problemas: ConcatenadorIncompatibilidade[] = [];
   if (cnpjsSet.size > 1) problemas.push("cnpjs_diferentes");
-  if (tiposSet.size > 1) problemas.push("tipos_misturados");
+  if (docsSet.size > 1) problemas.push("documentos_misturados");
+  if (tiposMisturados) problemas.push("tipos_misturados");
 
   const partes: string[] = [];
   if (problemas.includes("cnpjs_diferentes")) partes.push(CONCATENADOR_CNPJS_DIFERENTES_MSG);
+  if (problemas.includes("documentos_misturados")) {
+    partes.push(CONCATENADOR_DOCUMENTOS_MISTURADOS_MSG);
+  }
   if (problemas.includes("tipos_misturados")) partes.push(CONCATENADOR_TIPOS_MISTURADOS_MSG);
 
   return {
     ok: problemas.length === 0,
     problemas,
     mensagem: partes.length > 0 ? partes.join(" ") : null,
-    tipos: [...tiposSet],
+    documentos: [...docsSet],
+    tipos: [...papeisSet],
     cnpjs: [...cnpjsSet],
   };
 }
@@ -180,7 +362,10 @@ export type ConcatenadorAviso = z.infer<typeof ConcatenadorAvisoSchema>;
 
 export const ConcatenadorPlanilhasJobPayloadSchema = z.object({
   jobId: z.string(),
-  /** Ordem de envio; a ordenação final é feita pela engine (coluna "#"). */
+  /**
+   * Ordem de envio; a ordenação final é feita pela engine (NF-e: coluna "#";
+   * CT-e: data de emissão, detectada pela chave de acesso — modelo 57).
+   */
   inputPaths: z.array(z.string()).min(1),
   outputPath: z.string(),
 });

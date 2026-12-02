@@ -3,6 +3,7 @@
  *
  * As exportações da SEFAZ chegam como
  *   `<CNPJ>_NFEs_<Emitente|Destinatario>_periodo_<dd-mm-aaaa>_a_<dd-mm-aaaa>.xlsx`
+ *   (CT-e: `<CNPJ>_CTEs_Tomador_periodo_...` — mesmo formato, mesmo tratamento)
  * e, quando o relatório é quebrado em partes, o navegador acrescenta " (1)",
  * " (2)"… ao mesmo nome. O resultado deve ser um só arquivo cobrindo o período
  * inteiro: mantemos o prefixo (CNPJ + tipo) e recalculamos o intervalo com a

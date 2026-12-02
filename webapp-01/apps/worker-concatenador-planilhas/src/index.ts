@@ -8,6 +8,8 @@ import {
   CONCATENADOR_PLANILHAS_QUEUE_NAME,
   type ConcatenadorAviso,
   type ConcatenadorPlanilhasJobPayload,
+  type ConcatenadorPorArquivo,
+  type ConcatenadorResultadoTipo,
 } from "@webapp/contracts";
 import { loadEnv } from "./env.js";
 
@@ -36,11 +38,20 @@ function absolutizeJobPath(filePath: string): string {
   return path.resolve(process.cwd(), rel);
 }
 
+/**
+ * Evento `done` da engine. `tipo` e `porArquivo` vieram com o suporte a CT-e;
+ * engine antiga não manda — por isso tudo é opcional.
+ */
 type DoneEvent = {
   arquivos?: number;
   linhas?: number;
+  /** Nomes dos arquivos na ordem em que entraram na planilha final. */
   ordem?: string[];
+  /** Como a engine ordenou (texto livre, ex.: coluna "#" ou data de emissão). */
   criterio?: string;
+  /** `nfe` / `cte` detectado pela chave de acesso; `generico` sem chave. */
+  tipo?: ConcatenadorResultadoTipo;
+  porArquivo?: ConcatenadorPorArquivo[];
   avisos?: ConcatenadorAviso[];
 };
 
@@ -101,8 +112,13 @@ function runCli(
           doneEvent = {
             arquivos: o.arquivos,
             linhas: o.linhas,
-            ordem: o.ordem,
-            criterio: o.criterio,
+            ordem: Array.isArray(o.ordem) ? o.ordem : undefined,
+            criterio: typeof o.criterio === "string" ? o.criterio : undefined,
+            tipo:
+              o.tipo === "nfe" || o.tipo === "cte" || o.tipo === "generico"
+                ? o.tipo
+                : undefined,
+            porArquivo: Array.isArray(o.porArquivo) ? o.porArquivo : undefined,
             avisos: o.avisos,
           };
         }
@@ -144,10 +160,10 @@ new Worker<ConcatenadorPlanilhasJobPayload>(
 
     logger.info(
       `job ${job.id}: ${done.arquivos ?? job.data.inputPaths.length} arquivo(s) → ` +
-        `${done.linhas ?? "?"} linha(s), ordenado por ${done.criterio ?? "?"}`,
+        `${done.linhas ?? "?"} linha(s), tipo ${done.tipo ?? "?"}, ordenado por ${done.criterio ?? "?"}`,
     );
-    // Avisos (furos/repetições no "#") não derrubam o job — ficam no log para
-    // quem for conferir a planilha depois.
+    // Avisos (furos/repetições no "#", datas ilegíveis no CT-e…) não derrubam o
+    // job — ficam no log e seguem no resultado para a tela de download.
     for (const aviso of done.avisos ?? []) {
       logger.warn(
         `job ${job.id}: [${aviso.severidade}] ${aviso.titulo}` +
@@ -159,6 +175,10 @@ new Worker<ConcatenadorPlanilhasJobPayload>(
       fileName: path.basename(outputPath),
       arquivos: done.arquivos,
       linhas: done.linhas,
+      ordem: done.ordem,
+      criterio: done.criterio,
+      tipo: done.tipo,
+      porArquivo: done.porArquivo,
       avisos: done.avisos ?? [],
     };
   },

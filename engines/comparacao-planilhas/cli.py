@@ -64,8 +64,11 @@ def processar(sefaz_paths: list[str], sci_paths: list[str], output: str):
         done_files += 1
         progress(5 + int((done_files / total_files) * 50))
 
-    if "#" in dados_sefaz.columns:
-        dados_sefaz.drop("#", axis=1, inplace=True)
+    # "#" e as colunas que o Concatenador acrescenta no CT-e ("Arquivo de origem",
+    # "# original") sao de controle, nao da nota: ficam fora da saida.
+    colunas_controle = [c for c in ("#", "Arquivo de origem", "# original") if c in dados_sefaz.columns]
+    if colunas_controle:
+        dados_sefaz.drop(columns=colunas_controle, inplace=True)
 
     # --- Carregar SCI ---
     col_sci = ""

@@ -12,12 +12,13 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "echo skip"
+    "test": "vitest run"
   },
   "dependencies": {
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.6"
   }
 }

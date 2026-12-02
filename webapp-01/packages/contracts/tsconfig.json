@@ -4,5 +4,6 @@
     "outDir": "dist",
     "rootDir": "src"
   },
+  // Testes ficam em test/ (fora do build) — rodam pelo vitest.
   "include": ["src/**/*"]
 }

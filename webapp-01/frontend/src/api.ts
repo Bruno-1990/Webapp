@@ -253,7 +253,7 @@ function defaultToolsManifest(): ToolManifestEntry[] {
       title: "Concatenador",
       subtitle: "Planilhas SEFAZ",
       description:
-        "Envie as planilhas quebradas em partes (mesmo layout) e receba uma só, na ordem certa. A coluna # define a sequência, o cabeçalho das partes seguintes é descartado e nenhuma linha em branco entra no meio.",
+        "Envie as planilhas quebradas em partes (mesmo layout) e receba uma só, na ordem certa. Notas (NF-e): a coluna # define a sequência. CT-e: as linhas saem pela data de emissão (mais recente primeiro), com a # renumerada e a original guardada. O cabeçalho das partes seguintes é descartado e Notas não se misturam com CT-e.",
       route: "/tools/concatenador-planilhas",
       available: true,
       category: "fiscal",
@@ -1025,9 +1025,19 @@ export type ConcatenadorAvisoUi = {
   severidade?: "alerta" | "info";
 };
 
+/** Documento detectado pela engine (chave de acesso: modelo 55 = NF-e, 57 = CT-e). */
+export type ConcatenadorTipoUi = "nfe" | "cte" | "generico";
+
+/** Campos novos (`ordem`, `criterio`, `tipo`, `porArquivo`) faltam em jobs antigos. */
 export type ConcatenadorResult = {
   arquivos?: number;
   linhas?: number;
+  /** Arquivos na ordem em que entraram na planilha final. */
+  ordem?: string[];
+  /** Como a engine ordenou, em texto (ex.: "data de emissão (mais recente primeiro)"). */
+  criterio?: string;
+  tipo?: ConcatenadorTipoUi;
+  porArquivo?: Array<{ nome: string; linhas: number; tipo: ConcatenadorTipoUi }>;
   /** Achados da conferência — informativos, o job conclui mesmo assim. */
   avisos?: ConcatenadorAvisoUi[];
 };
