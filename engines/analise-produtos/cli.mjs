@@ -65,10 +65,13 @@ function cleanText(v) {
   return s.replace(/^"|"$/g, "").trim();
 }
 
-/** "1.234,56" → 1234.56. Número já numérico passa direto; vazio vira null. */
+/**
+ * "1.234,56" → 1234.56. O export real do SCI traz moeda: " R$ 1.234,56 ".
+ * Número já numérico passa direto; vazio vira null.
+ */
 function toNumber(v) {
   if (typeof v === "number") return Number.isFinite(v) ? v : null;
-  const s = cleanText(v);
+  const s = cleanText(v).replace(/R\$/gi, "").replace(/[\s ]/g, "");
   if (s === "") return null;
   const t = s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s;
   const n = Number(t);

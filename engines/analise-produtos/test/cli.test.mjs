@@ -43,8 +43,8 @@ test("classifica, limpa os códigos e aponta CST incoerente", async (t) => {
   t.after(r.limpar);
   assert.equal(r.status, 0, JSON.stringify(r.eventos));
   const done = r.eventos.find((e) => e.kind === "done");
-  assert.equal(done.linhas, 8);
-  assert.equal(done.corrigir, 1);
+  assert.equal(done.linhas, 9);
+  assert.equal(done.corrigir, 2);
 
   const { linhas, header } = await lerAba(r.output, "Produtos");
   assert.ok(!header.includes("Coluna inútil"), "coluna fora do layout não pode passar");
@@ -65,10 +65,12 @@ test("classifica, limpa os códigos e aponta CST incoerente", async (t) => {
   // 3004.90.46 é exceção expressa da Lei 10.147: não entra.
   assert.equal(porNf["11"]["Monofásico"], "Não");
 
-  // Saída de autopeça com CST 04: correta.
-  assert.equal(porNf["12"]["Monofásico"], "Sim");
+  // Saída de autopeça do Anexo I com CST 04: CST correto, mas o monofásico
+  // depende do destino automotivo (SC Cosit 55/2018; IN 2.121, art. 427, § 4º).
+  assert.equal(porNf["12"]["Monofásico"], "Depende");
   assert.equal(porNf["12"]["Situação"], "OK");
   assert.equal(porNf["12"]["CST esperado"], "04");
+  assert.match(porNf["12"]["O que conferir"], /setor automotivo/);
 
   // Refrigerante saindo com CST 01: depende do perfil (atacadista).
   assert.equal(porNf["13"]["Categoria"], "Bebidas frias");
@@ -89,16 +91,22 @@ test("classifica, limpa os códigos e aponta CST incoerente", async (t) => {
   assert.equal(porNf["16"]["Observação"], null);
   assert.equal(porNf["16"]["Situação"], null);
 
-  // Peça avulsa de máquina da 84.36: o art. 1º fala em máquinas e implementos.
-  assert.equal(porNf["17"]["Monofásico"], "Depende");
-  assert.equal(porNf["17"]["Situação"], "Confirmar condição");
-  assert.match(porNf["17"]["O que conferir"], /peca avulsa/);
+  // Peça avulsa de máquina da 84.36 não é monofásica (Econet: só regra geral;
+  // SC Cosit 592/2017).
+  assert.equal(porNf["17"]["Monofásico"], "Não");
+  assert.equal(porNf["17"]["Situação"], null);
 
-  // Monofásicos em ordem de prioridade: corrigir, conferir, OK, uso e consumo.
+  // Pulverizador portátil: 8424.41 é a correlação na NCM 2022 do 8424.81 da lei.
+  assert.equal(porNf["18"]["Monofásico"], "Sim");
+  assert.equal(porNf["18"]["Categoria"], "Maquinas e veiculos");
+  assert.equal(porNf["18"]["Situação"], "Corrigir CST");
+
+  // Monofásicos em ordem de prioridade: corrigir, conferir, OK, uso e consumo;
+  // empate pela categoria ("Maquinas e veiculos" antes de "Pneus e camaras de ar").
   const mono = await lerAba(r.output, "Monofásicos");
   assert.deepEqual(
     mono.linhas.map((l) => l["Nº NF."]),
-    ["10", "17", "13", "12", "14"],
+    ["18", "10", "13", "12", "14"],
   );
 
   // Veredito primeiro: as 3 colunas de identificação ficam congeladas.
@@ -107,8 +115,8 @@ test("classifica, limpa os códigos e aponta CST incoerente", async (t) => {
   // Resumo por ação, com o aviso de arquivo só de entradas ausente (há saídas).
   const resumo = await lerAba(r.output, "Resumo");
   const corrigir = resumo.linhas.find((l) => l["Item"] === "Corrigir CST");
-  assert.equal(corrigir["Linhas"], 1);
-  assert.equal(corrigir["Valor dos produtos"], 1234.56);
+  assert.equal(corrigir["Linhas"], 2);
+  assert.equal(corrigir["Valor dos produtos"], 1584.56);
   assert.ok(!resumo.linhas.some((l) => l["Item"] === "Atenção"));
 });
 

@@ -1,6 +1,6 @@
 {
-  "versao": "2026-10-26",
-  "origem": "Planilha produtos_monofasicos_pis_cofins (Google Sheets), conferida contra Planalto, DOU, tabelas 4.3.10/4.3.13 da EFD-Contribuicoes e Confaz em 23/10/2026; partes de maquinas do art. 1o revistas em 26/10/2026",
+  "versao": "2026-11-06",
+  "origem": "Planilha produtos_monofasicos_pis_cofins (Google Sheets), conferida contra Planalto, DOU, tabelas 4.3.10/4.3.13 da EFD-Contribuicoes e Confaz em 23/10/2026; partes de maquinas do art. 1o revistas em 26/10/2026; NCM 2022 do art. 1o, partes avulsas (fora) e destino automotivo dos Anexos I/II revistos em 06/11/2026",
   "vigencia": "Regimes monofasicos de PIS/COFINS validos ate 31/12/2026 (LC 214/2025, art. 542). Revisar a base para fatos geradores de 2027 em diante.",
   "regras": [
     {
@@ -237,6 +237,16 @@
       "base": "Lei 10.485/2002, art. 1o"
     },
     {
+      "ncm": "8424.41",
+      "categoria": "Maquinas e veiculos",
+      "base": "Lei 10.485/2002, art. 1o (8424.81 do texto legal, correlacao na NCM 2022)"
+    },
+    {
+      "ncm": "8424.82",
+      "categoria": "Maquinas e veiculos",
+      "base": "Lei 10.485/2002, art. 1o (8424.81 do texto legal, correlacao na NCM 2022)"
+    },
+    {
       "ncm": "84.29",
       "categoria": "Maquinas e veiculos",
       "base": "Lei 10.485/2002, art. 1o"
@@ -259,8 +269,8 @@
     {
       "ncm": "8433.90.10",
       "categoria": "Maquinas e veiculos",
-      "base": "Lei 10.485/2002, art. 1o",
-      "condicao": "Codigo de partes (peca avulsa): o art. 1o da Lei 10.485 fala em maquinas, implementos e veiculos, e esta peca nao esta nos Anexos I/II nem na tabela 4.3.10 da EFD. Confirmar se o item e a maquina/implemento completo; peca avulsa, pela leitura literal, nao e monofasica."
+      "base": "SC Cosit 592/2017: parte avulsa fora do art. 1o da Lei 10.485/2002 (Econet: so regra geral)",
+      "fora": true
     },
     {
       "ncm": "84.34",
@@ -270,8 +280,8 @@
     {
       "ncm": "8434.90",
       "categoria": "Maquinas e veiculos",
-      "base": "Lei 10.485/2002, art. 1o",
-      "condicao": "Codigo de partes (peca avulsa): o art. 1o da Lei 10.485 fala em maquinas, implementos e veiculos, e esta peca nao esta nos Anexos I/II nem na tabela 4.3.10 da EFD. Confirmar se o item e a maquina/implemento completo; peca avulsa, pela leitura literal, nao e monofasica."
+      "base": "SC Cosit 592/2017: parte avulsa fora do art. 1o da Lei 10.485/2002 (Econet: so regra geral)",
+      "fora": true
     },
     {
       "ncm": "84.35",
@@ -281,8 +291,8 @@
     {
       "ncm": "8435.90",
       "categoria": "Maquinas e veiculos",
-      "base": "Lei 10.485/2002, art. 1o",
-      "condicao": "Codigo de partes (peca avulsa): o art. 1o da Lei 10.485 fala em maquinas, implementos e veiculos, e esta peca nao esta nos Anexos I/II nem na tabela 4.3.10 da EFD. Confirmar se o item e a maquina/implemento completo; peca avulsa, pela leitura literal, nao e monofasica."
+      "base": "SC Cosit 592/2017: parte avulsa fora do art. 1o da Lei 10.485/2002 (Econet: so regra geral)",
+      "fora": true
     },
     {
       "ncm": "84.36",
@@ -292,14 +302,14 @@
     {
       "ncm": "8436.91",
       "categoria": "Maquinas e veiculos",
-      "base": "Lei 10.485/2002, art. 1o",
-      "condicao": "Codigo de partes (peca avulsa): o art. 1o da Lei 10.485 fala em maquinas, implementos e veiculos, e esta peca nao esta nos Anexos I/II nem na tabela 4.3.10 da EFD. Confirmar se o item e a maquina/implemento completo; peca avulsa, pela leitura literal, nao e monofasica."
+      "base": "SC Cosit 592/2017: parte avulsa fora do art. 1o da Lei 10.485/2002 (Econet: so regra geral)",
+      "fora": true
     },
     {
       "ncm": "8436.99",
       "categoria": "Maquinas e veiculos",
-      "base": "Lei 10.485/2002, art. 1o",
-      "condicao": "Codigo de partes (peca avulsa): o art. 1o da Lei 10.485 fala em maquinas, implementos e veiculos, e esta peca nao esta nos Anexos I/II nem na tabela 4.3.10 da EFD. Confirmar se o item e a maquina/implemento completo; peca avulsa, pela leitura literal, nao e monofasica."
+      "base": "SC Cosit 592/2017: parte avulsa fora do art. 1o da Lei 10.485/2002 (Econet: so regra geral)",
+      "fora": true
     },
     {
       "ncm": "84.37",
@@ -309,8 +319,8 @@
     {
       "ncm": "8437.90",
       "categoria": "Maquinas e veiculos",
-      "base": "Lei 10.485/2002, art. 1o",
-      "condicao": "Codigo de partes (peca avulsa): o art. 1o da Lei 10.485 fala em maquinas, implementos e veiculos, e esta peca nao esta nos Anexos I/II nem na tabela 4.3.10 da EFD. Confirmar se o item e a maquina/implemento completo; peca avulsa, pela leitura literal, nao e monofasica."
+      "base": "SC Cosit 592/2017: parte avulsa fora do art. 1o da Lei 10.485/2002 (Econet: so regra geral)",
+      "fora": true
     },
     {
       "ncm": "87.01",
@@ -360,352 +370,398 @@
     {
       "ncm": "4016.10.10",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "4016.99.90",
       "categoria": "Autopecas - Anexo I",
       "base": "Lei 10.485/2002, Anexo I",
-      "condicao": "Confirmar na NF do fornecedor se o item veio com o Ex 03 ou Ex 05 da TIPI no codigo 4016.99.90; sem esse Ex, nao e monofasico."
+      "condicao": "Confirmar na NF do fornecedor se o item veio com o Ex 03 ou Ex 05 da TIPI no codigo 4016.99.90; sem esse Ex, nao e monofasico. So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "68.13",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "7007.11.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "7007.21.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "7009.10.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "7320.10.00",
       "categoria": "Autopecas - Anexo I",
       "base": "Lei 10.485/2002, Anexo I",
-      "condicao": "Confirmar na NF do fornecedor se o item veio com o Ex 01 da TIPI no codigo 7320.10.00; sem esse Ex, nao e monofasico."
+      "condicao": "Confirmar na NF do fornecedor se o item veio com o Ex 01 da TIPI no codigo 7320.10.00; sem esse Ex, nao e monofasico. So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8301.20.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8302.30.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8407.33.90",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8407.34.90",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8408.20",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8409.91",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8409.99",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8413.30",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8413.91.00",
       "categoria": "Autopecas - Anexo I",
       "base": "Lei 10.485/2002, Anexo I",
-      "condicao": "Confirmar na NF do fornecedor se o item veio com o Ex 01 da TIPI no codigo 8413.91.00; sem esse Ex, nao e monofasico."
+      "condicao": "Confirmar na NF do fornecedor se o item veio com o Ex 01 da TIPI no codigo 8413.91.00; sem esse Ex, nao e monofasico. So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8414.80.21",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8414.80.22",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8415.20",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8421.23.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8421.31.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8431.41.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8431.42.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8433.90.90",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8481.80.99",
       "categoria": "Autopecas - Anexo I",
       "base": "Lei 10.485/2002, Anexo I",
-      "condicao": "Confirmar na NF do fornecedor se o item veio com o Ex 01 ou Ex 02 da TIPI no codigo 8481.80.99; sem esse Ex, nao e monofasico."
+      "condicao": "Confirmar na NF do fornecedor se o item veio com o Ex 01 ou Ex 02 da TIPI no codigo 8481.80.99; sem esse Ex, nao e monofasico. So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8483.10",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8483.20.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8483.30",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8483.40",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8483.50",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8505.20",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8507.10.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "85.11",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8512.20",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8512.30.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8512.40",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8512.90.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8527.2",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8536.50.90",
       "categoria": "Autopecas - Anexo I",
       "base": "Lei 10.485/2002, Anexo I",
-      "condicao": "Confirmar na NF do fornecedor se o item veio com o Ex 01 da TIPI no codigo 8536.50.90; sem esse Ex, nao e monofasico."
+      "condicao": "Confirmar na NF do fornecedor se o item veio com o Ex 01 da TIPI no codigo 8536.50.90; sem esse Ex, nao e monofasico. So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8539.10",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8544.30.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "8706.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "87.07",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "87.08",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "9029.20.10",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "9029.90.10",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "9030.39.21",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "9031.80.40",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "9032.89.2",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "9104.00.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "9401.20.00",
       "categoria": "Autopecas - Anexo I",
-      "base": "Lei 10.485/2002, Anexo I"
+      "base": "Lei 10.485/2002, Anexo I",
+      "condicao": "So e monofasico se destinado ao setor automotivo (veiculos terrestres, motocicletas, maquinas agricolas autopropulsadas): SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o. Ex.: vela de ignicao de rocadeira (8511.10.00) nao entra. Loja de autopecas (CNAE 45.30): presumir o destino esta em consulta ao analista."
     },
     {
       "ncm": "40.09",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e tubo de borracha proprio para tratores, colheitadeiras, maquinas de 84.29 ou veiculos de 87.01 a 87.06; peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e tubo de borracha proprio para tratores, colheitadeiras, maquinas de 84.29 ou veiculos de 87.01 a 87.06; peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "84.31",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e parte destinada a maquinas da posicao 84.29 (escavadeiras, carregadeiras, motoniveladoras); peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e parte destinada a maquinas da posicao 84.29 (escavadeiras, carregadeiras, motoniveladoras); peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "8408.90.90",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e motor proprio para maquinas de 84.29 ou colheitadeiras (8433.20 a 8433.5); peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e motor proprio para maquinas de 84.29 ou colheitadeiras (8433.20 a 8433.5); peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "8412.21.10",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e cilindro hidraulico proprio para maquinas de 84.29 ou colheitadeiras (8433); peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e cilindro hidraulico proprio para maquinas de 84.29 ou colheitadeiras (8433); peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "8412.21.90",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e cilindro proprio para maquinas de 84.29 ou colheitadeiras (8433); peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e cilindro proprio para maquinas de 84.29 ou colheitadeiras (8433); peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "8412.31.10",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e cilindro pneumatico proprio para tratores rodoviarios (8701.20), onibus (87.02) ou caminhoes (87.04); peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e cilindro pneumatico proprio para tratores rodoviarios (8701.20), onibus (87.02) ou caminhoes (87.04); peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "8413.60.19",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e bomba propria para maquinas de 84.29, colheitadeiras (8433), tratores rodoviarios, onibus ou caminhoes; peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e bomba propria para maquinas de 84.29, colheitadeiras (8433), tratores rodoviarios, onibus ou caminhoes; peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "8414.80.19",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e compressor proprio para tratores rodoviarios (8701.20), onibus (87.02) ou caminhoes (87.04); peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e compressor proprio para tratores rodoviarios (8701.20), onibus (87.02) ou caminhoes (87.04); peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "8414.90.39",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e caixa de ventilacao de veiculo autopropulsado; peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e caixa de ventilacao de veiculo autopropulsado; peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "8432.90.00",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e parte de maquina das posicoes 8432.40.00 ou 8432.80.00 (ex.: perfurador de solo, distribuidor de adubo); conferir a NCM da maquina; peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e parte de maquina das posicoes 8432.40.00 ou 8432.80.00 (ex.: perfurador de solo, distribuidor de adubo); conferir a NCM da maquina; peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "8481.10.00",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e valvula redutora de pressao propria para tratores, colheitadeiras, maquinas de 84.29 ou veiculos de 87.01 a 87.06; peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e valvula redutora de pressao propria para tratores, colheitadeiras, maquinas de 84.29 ou veiculos de 87.01 a 87.06; peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "8481.20.90",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e valvula de transmissao oleo-hidraulica ou pneumatica propria para maquinas de 84.29, cortadores (8433.20), maquinas de fenacao (8433.30.00), enfardadeiras (8433.40.00) ou colheitadeiras (8433.5); peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e valvula de transmissao oleo-hidraulica ou pneumatica propria para maquinas de 84.29, cortadores (8433.20), maquinas de fenacao (8433.30.00), enfardadeiras (8433.40.00) ou colheitadeiras (8433.5); peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "8481.80.92",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e valvula solenoide propria para tratores, colheitadeiras, maquinas de 84.29 ou veiculos de 87.01 a 87.06; peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e valvula solenoide propria para tratores, colheitadeiras, maquinas de 84.29 ou veiculos de 87.01 a 87.06; peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "8483.60.1",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e embreagem de friccao propria para maquinas de 84.29 ou colheitadeiras (8433); peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e embreagem de friccao propria para maquinas de 84.29 ou colheitadeiras (8433); peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     },
     {
       "ncm": "8501.10.19",
       "categoria": "Autopecas - Anexo II",
       "base": "Lei 10.485/2002, Anexo II",
-      "condicao": "Confirmar se a peca e motor de corrente continua para acionar vidros eletricos de veiculos; peca de uso geral (oficina, lubrificacao, solda) nao entra."
+      "condicao": "Confirmar se a peca e motor de corrente continua para acionar vidros eletricos de veiculos; peca de uso geral (oficina, lubrificacao, solda) nao entra. Destino automotivo: SC Cosit 55/2018; IN RFB 2.121/2022, art. 427, par. 4o."
     }
   ]
 }
